@@ -205,6 +205,15 @@ This does the dual of `array.lo()`.  Instead of shifting from the top-left, it t
 a.hi(3,3).lo(3,3)  !=  a.lo(3,3).hi(3,3)
 ```
 
+To leave an axis unchanged in `hi` or `lo`, pass `null` or `undefined` in its place. For example, this view keeps every row and selects the middle two columns:
+
+```javascript
+var grid = ndarray([0, 1, 2, 3, 4, 5, 6, 7], [2, 4])
+var columns = grid.hi(null, 3).lo(null, 1)
+columns.shape     // [2, 2]
+columns.get(1, 0) // 5
+```
+
 ### `array.step(i,j,k...)`
 Changes the stride length by rescaling.  Negative indices flip axes.  For example, here is how you create a reversed view of a 1D array:
 
