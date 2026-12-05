@@ -194,15 +194,17 @@ Returns the dimension of the array.
 Given a view, we can change the indexing by shifting, truncating or permuting the strides.  This lets us perform operations like array reversals or matrix transpose in **constant time** (well, technically `O(shape.length)`, but since shape.length is typically less than 4, it might as well be).  To make life simpler, the following interfaces are exposed:
 
 ### `array.lo(i,j,k,...)`
-This creates a shifted view of the array.  Think of it as taking the upper left corner of the image and dragging it inward by an amount equal to `(i,j,k...)`.
+Returns a view starting at the given index on each axis (inclusive). For example, `a.lo(2)` skips the first two elements of a one-dimensional array.
 
 ### `array.hi(i,j,k,...)`
-This does the dual of `array.lo()`.  Instead of shifting from the top-left, it truncates from the bottom-right of the array, returning a smaller array object.   Using `hi` and `lo` in combination lets you select ranges in the middle of an array.
+Returns a view ending at the given index on each axis (exclusive). For example, `a.hi(4)` keeps the first four elements of a one-dimensional array.
 
-**Note:**  `hi` and `lo` do not commute.   In general:
+Each operation uses the coordinates of the view it is called on, so the order matters:
 
 ```javascript
-a.hi(3,3).lo(3,3)  !=  a.lo(3,3).hi(3,3)
+var a = ndarray([10, 20, 30, 40, 50, 60])
+var middle = a.hi(4).lo(2)    // [30, 40]
+var tail = a.lo(2).hi(4)      // [30, 40, 50, 60]
 ```
 
 To leave an axis unchanged in `hi` or `lo`, pass `null` or `undefined` in its place. For example, this view keeps every row and selects the middle two columns:
